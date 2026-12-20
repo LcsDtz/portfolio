@@ -1,9 +1,10 @@
-import Footer from './components/layout/Footer.jsx';
+﻿import Footer from './components/layout/Footer.jsx';
 import Header from './components/layout/Header.jsx';
 import About from './components/sections/About.jsx';
 import Agents from './components/sections/Agents.jsx';
 import Experience from './components/sections/Experience.jsx';
 import Hero from './components/sections/Hero.jsx';
+import Mobile from './components/sections/Mobile.jsx';
 import Method from './components/sections/Method.jsx';
 import Projects from './components/sections/Projects.jsx';
 import Space from './components/sections/Space.jsx';
@@ -22,6 +23,7 @@ export default function App() {
         <Method />
         <Experience />
         <Projects />
+        <Mobile />
         <Stack />
         <Contact />
       </main>

@@ -9,12 +9,14 @@
     "gen:brain": "node scripts/gen-brain.mjs",
     "gen:seo": "node scripts/gen-seo-demo.mjs",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "gen:dogemall": "node scripts/gen-dogemall-breeds.mjs"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^5.1.0",
     "@fontsource-variable/jetbrains-mono": "^5.1.0",
     "@fontsource/architects-daughter": "^5.1.0",
+    "leaflet": "^1.9.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

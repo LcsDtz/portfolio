@@ -80,28 +80,15 @@
 .project__limits .project__h { margin-top: 0; }
 .project__limits ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; color: var(--chalk-2); font-size: 0.92rem; }
 
-/* Fiche large : le projet détaillé occupe toute la largeur sous les trois autres */
-.project--wide { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: 'art body' 'limits body'; grid-template-rows: auto 1fr; }
-.project--wide .project__limits { align-self: start; }
-.project--wide .project__art { grid-area: art; border-bottom: 0; border-right: 1px dotted var(--line); display: grid; place-items: center; padding: 1.6rem 1.4rem; }
-.project--wide .project__art .sk { height: auto; width: 100%; max-width: 520px; }
-.project--wide .project__art { align-content: start; }
-.project--wide .project__body { grid-area: body; padding: 1.8rem 2rem 2rem; }
-.project--wide .project__limits { grid-area: limits; border-right: 1px dotted var(--line); }
-.project--wide:hover { transform: none; }
-
-@media (min-width: 1000px) {
-  .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (min-width: 821px) and (max-width: 999px) {
-  .projects > .project:nth-child(3):nth-last-child(2) { grid-column: 1 / -1; }
-}
+/* Quatre fiches de même format (2 × 2) : aucune n'est mise en avant. */
+.project__link { display: inline-block; margin-top: 0.9rem; color: var(--pencil); font-family: var(--f-display); font-size: 0.85rem; text-decoration: underline; text-underline-offset: 4px; }
+.project__link:hover { color: var(--chalk); }
+.project__more { margin-top: 1rem; border-top: 1px dotted var(--line); padding-top: 0.8rem; }
+.project__more summary { cursor: pointer; color: var(--pencil); font-family: var(--f-display); font-size: 0.85rem; }
+.project__more summary:hover { color: var(--chalk); }
+.project__limits-list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; color: var(--chalk-2); font-size: 0.92rem; list-style: disc outside; }
 @media (max-width: 820px) {
   .projects { grid-template-columns: 1fr; }
-  .project--wide { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'art' 'body' 'limits'; }
-  .project--wide .project__art { border-right: 0; border-bottom: 1px dotted var(--line); }
-  .project--wide .project__body { padding: 1.4rem 1.3rem 1.2rem; }
-  .project--wide .project__limits { border-right: 0; }
 }
 
 /* ---------- stack ---------- */
@@ -121,3 +108,29 @@
 .contact__list a { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: underline dotted; text-underline-offset: 0.3em; word-break: break-word; }
 .contact__list a:hover { text-decoration-style: solid; }
 @media (max-width: 820px) { .contact { grid-template-columns: 1fr; gap: 2rem; } }
+
+/* ---------- développement mobile (Dog'Em'All) ---------- */
+.mob__intro { display: grid; gap: 0.8rem; max-width: 74ch; margin-bottom: 2rem; }
+.mob__lead { color: var(--chalk); font-size: 1.1rem; }
+.mob__private { color: var(--chalk-2); font-size: 0.97rem; padding-left: 0.9rem; border-left: 2px dotted var(--pencil); }
+.mob__private strong { color: var(--chalk); }
+.mob__h { font-size: 1.1rem; margin: 0 0 1rem; }
+.mob__demo { padding: 1.6rem; border: 1px dashed var(--line); background: var(--bg-2); margin-bottom: 3rem; min-height: 20rem; }
+.mob__ph { color: var(--mute); padding: 4rem 0; text-align: center; }
+.mob__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; margin-bottom: 3rem; align-items: start; }
+.mob__list { display: grid; gap: 1rem; }
+.mob__list li { display: grid; gap: 0.15rem; padding-left: 0.9rem; border-left: 2px dotted var(--line); }
+.mob__list strong { color: var(--chalk); }
+.mob__list span, .mob__skills span { color: var(--chalk-2); font-size: 0.95rem; }
+.mob__stack { display: grid; gap: 0.8rem; margin: 0 0 0.8rem; }
+.mob__stack dt { font-family: var(--f-display); font-size: 0.8rem; color: var(--pencil); }
+.mob__stack dd { margin: 0; color: var(--chalk-2); font-size: 0.95rem; }
+.mob__small { color: var(--mute); font-size: 0.88rem; margin-bottom: 1.6rem; }
+.mob__concept { display: grid; gap: 0.35rem; margin: 0 0 0.8rem; padding-left: 1.1rem; list-style: disc outside; color: var(--chalk-2); font-size: 0.93rem; }
+.mob__skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2.4rem; }
+.mob__skills li { display: grid; gap: 0.1rem; }
+.mob__skills strong { color: var(--chalk); }
+@media (max-width: 900px) {
+  .mob__cols, .mob__skills { grid-template-columns: minmax(0, 1fr); }
+  .mob__demo { padding: 1rem 0.5rem; }
+}

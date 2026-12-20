@@ -1,4 +1,4 @@
-// Source de vérité : CV de Lucas Dentz. Les liens vides ne sont pas affichés.
+﻿// Source de vérité : CV de Lucas Dentz. Les liens vides ne sont pas affichés.
 export const site = {
   name: 'Lucas Dentz',
   role: 'Développeur PHP Symfony – React',
@@ -17,6 +17,7 @@ export const nav = [
   { id: 'methode', label: 'Méthode' },
   { id: 'parcours', label: 'Parcours' },
   { id: 'projets', label: 'Projets' },
+  { id: 'mobile', label: 'Mobile' },
   { id: 'stack', label: 'Stack' },
   { id: 'contact', label: 'Contact' },
 ];

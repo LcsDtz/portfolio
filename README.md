@@ -43,6 +43,17 @@ Aucun modèle d'IA n'est appelé dans le navigateur et aucune clé n'est nécess
 - **Espace multi-agents** : prototype d'interface entièrement simulé. Les réponses sont écrites à l'avance et la répartition
   du mode « Tous les agents » est fictive : il n'y a aucune orchestration réelle entre agents.
 
+## Démonstration Dog'Em'All
+
+La section « Mobile » embarque une simulation React autonome d'une application mobile dont le code source est privé.
+
+- Code : `src/components/dogemall/`, données fictives dans `src/data/dogemall/`.
+- Aucun appel réseau vers un service du projet : pas de Supabase, pas de Stripe, pas de géolocalisation. Les photos sont des illustrations SVG générées.
+- Le catalogue de races (noms, poids, tailles, origines, caractère, descriptions) est généré, sans images, par `npm run gen:dogemall -- <chemin vers dogs.json>` (script `scripts/gen-dogemall-breeds.mjs`). Le résultat est versionné : relancer le script n'est utile que pour le mettre à jour.
+- La carte utilise Leaflet et les tuiles OpenStreetMap (aucune clé d'API). Le navigateur du visiteur charge donc des tuiles depuis OpenStreetMap quand il ouvre l'onglet Carte.
+- Le parcours Premium est une chronologie simulée : aucun formulaire de carte, aucun paiement, Stripe n'est jamais appelé.
+- Le dépôt du projet n'est ni lié ni cité : ne jamais y ajouter de lien.
+
 ## Illustrations
 
 - Les croquis des agents, des projets et du schéma de méthode sont des composants React dans `src/assets/illustrations/`.
