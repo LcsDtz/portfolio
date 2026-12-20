@@ -1,7 +1,11 @@
+import { lazy, Suspense } from 'react';
 import { agentArt } from '../../assets/illustrations/AgentArt.jsx';
 import { useInView } from '../../hooks/hooks.js';
 import { Tags } from '../ui/ui.jsx';
 import AgentDemo from './AgentDemo.jsx';
+
+// La démo SEO (article complet + données enregistrées) n'est chargée que lorsque la fiche est ouverte.
+const SeoDemo = lazy(() => import('./SeoDemo.jsx'));
 
 export default function AgentPlate({ agent, tabId }) {
   const Art = agentArt[agent.id];
@@ -72,7 +76,13 @@ export default function AgentPlate({ agent, tabId }) {
         </aside>
       )}
 
-      <AgentDemo key={agent.id} demo={agent.demo} />
+      {agent.id === 'seo' ? (
+        <Suspense fallback={<p className="demo__empty hand">Chargement de la démonstration…</p>}>
+          <SeoDemo key={agent.id} />
+        </Suspense>
+      ) : (
+        <AgentDemo key={agent.id} demo={agent.demo} />
+      )}
     </article>
   );
 }

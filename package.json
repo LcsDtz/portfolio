@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "gen:brain": "node scripts/gen-brain.mjs",
+    "gen:seo": "node scripts/gen-seo-demo.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },

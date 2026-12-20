@@ -327,8 +327,9 @@ LIMIT 20 OFFSET 40;`,
     features: [
       'Recherche de mots-clés',
       'Analyse des opportunités et du positionnement',
-      'Structuration d’articles',
-      'Génération de contenus optimisés',
+      'Plan détaillé H1 / H2 / H3, FAQ comprise',
+      'Article entièrement rédigé, section par section',
+      'Vérification finale : chaque titre rédigé, faits à vérifier signalés',
       'Analyse et amélioration de contenus existants',
       'Préparation à la publication via une API',
     ],
@@ -337,31 +338,8 @@ LIMIT 20 OFFSET 40;`,
     context:
       'Chez Digital Prisma Players, j’ai travaillé sur la génération de contenus SEO assistée par IA. Sur la même période, l’audience est passée d’environ 20 000 à plus de 300 000 visites mensuelles. C’est le résultat d’un travail d’équipe et de plusieurs leviers : l’IA n’en est pas l’unique cause.',
     env: ['API de publication'],
-    demo: {
-      title: 'Un mot-clé devient un plan d’article',
-      inputLabel: 'mot-clé (exemple fictif)',
-      inputLang: 'plain',
-      input: `petit-déjeuner riche en protéines`,
-      log: [
-        'Intention de recherche : informationnelle, avec idées de recettes',
-        'Recherche de mots-clés secondaires',
-        'Structuration du plan',
-        'Préparation de la publication (rien n’est envoyé dans cette démo)',
-      ],
-      outputLabel: 'Plan d’article',
-      output: [
-        {
-          kind: 'kv',
-          rows: [
-            ['H1', 'Petit-déjeuner riche en protéines : 8 idées simples'],
-            ['Méta-description', 'Des idées de petit-déjeuner riches en protéines, faciles à préparer, avec les quantités et les astuces pour tenir jusqu’au déjeuner.'],
-            ['Mots-clés secondaires', 'recette protéinée, petit-déjeuner sans sucre, œufs, skyr'],
-          ],
-        },
-        { kind: 'list', title: 'Plan', items: ['H2 Pourquoi miser sur les protéines le matin', 'H2 8 idées de petit-déjeuner', 'H2 Les erreurs à éviter', 'H2 Questions fréquentes'] },
-        { kind: 'list', title: 'Maillage interne suggéré', items: ['Vers un article sur les recettes rapides', 'Vers un guide des aliments riches en protéines'] },
-        { kind: 'text', text: 'Charge utile prête pour l’API de publication : non envoyée.' },
-      ],
-    },
+    // Pas de `demo` ici : la démonstration SEO est dans components/agents/SeoDemo.jsx, alimentée par
+    // src/data/seoDemo.js (sorties réelles de l'agent, générées par scripts/gen-seo-demo.mjs).
+    demo: null,
   },
 ];
