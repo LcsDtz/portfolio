@@ -61,20 +61,76 @@ function SeoProjectArt() {
   );
 }
 
+// Boucle du bot Twitch : le chat s'accumule, la mémoire garde les derniers messages,
+// une IA les analyse, un résumé revient dans le chat.
+const CHAT_ROWS = [
+  [50, 128, 0.35],
+  [64, 150, 0.5],
+  [78, 104, 0.65],
+  [92, 168, 0.8],
+  [106, 122, 0.9],
+  [120, 146, 1],
+];
+const AI_NODES = [[282, 196], [282, 238], [322, 217], [362, 196], [362, 238], [400, 217]];
+const AI_LINKS = [[0, 2], [1, 2], [2, 3], [2, 4], [3, 5], [4, 5], [0, 1]];
+
 function BotArt() {
   return (
-    <Sketch viewBox={VB} label="Croquis d’un petit robot qui résume des bulles de discussion">
-      <D d="M30 30c0-6 4-9 10-9h46c6 0 10 3 10 9v16c0 6-4 9-10 9H56l-12 11V55h-4c-6 0-10-3-10-9z" i={0} />
-      <D d="M30 84c0-6 4-9 10-9h38c6 0 10 3 10 9v14c0 6-4 9-10 9H70l-10 10v-10h-20c-6 0-10-3-10-9z" i={1} />
-      {L(42, 36, 80, 36, 3)}{L(42, 46, 66, 46, 4)}{L(42, 90, 70, 90, 5)}
-      {A(112, 66, 150, 74, 14)}
-      <D d="M160 58h74c6 0 10 4 10 10v48c0 6-4 10-10 10h-74c-6 0-10-4-10-10V68c0-6 4-10 10-10z" i={2} />
-      {C(182, 90, 8, 15)}{C(212, 90, 8, 16)}
-      <D d="M180 110h34" i={4} />
-      <D d="M197 58V44M197 44h0" i={4} />
-      {C(197, 40, 4, 17)}
-      <Note x={156} y={150} rotate={-3}>résumé… humoristique</Note>
-      <Note x={30} y={14}>le chat</Note>
+    <Sketch viewBox="0 0 460 300" label="Croquis en boucle : des messages de chat s’accumulent, sont gardés en mémoire, analysés par une IA, puis un message de résumé revient dans le chat">
+      {/* 1. le chat, où les messages s'accumulent */}
+      <Note x={22} y={14}>le chat Twitch</Note>
+      <D d={roughRect(20, 22, 170, 112, 50)} i={0} />
+      {L(20, 38, 190, 38, 54)}
+      {C(31, 30, 2.6, 55)}{C(41, 30, 2.6, 56)}{C(51, 30, 2.6, 57)}
+      {CHAT_ROWS.map(([y, end, o], k) => (
+        <g key={y} opacity={o}>
+          {C(32, y, 3.2, 60 + k)}
+          {L(42, y, end, y, 70 + k)}
+        </g>
+      ))}
+
+      {/* 2. la mémoire des derniers messages */}
+      {A(196, 78, 244, 78, 80)}
+      <Note x={256} y={14}>mémoire récente</Note>
+      {[0, 1, 2, 3, 4].map((k) => (
+        <g key={k} opacity={0.45 + k * 0.14}>
+          <D d={roughRect(256, 24 + k * 19, 156, 13, 90 + k * 2)} i={k} />
+          <path d={hatch(256, 24 + k * 19, 156, 13, 5, 45)} strokeWidth=".6" opacity=".35" />
+        </g>
+      ))}
+
+      {/* 3. à intervalle régulier, vers l'analyse */}
+      {A(334, 120, 334, 160, 100)}
+      {C(300, 140, 9, 101)}
+      <D d="M300 134v6l4 3" i={3} />
+      <Note x={284} y={144} anchor="end" size={12}>toutes les N min</Note>
+
+      {/* 4. l'analyse par un modèle d'IA */}
+      <D d={roughRect(250, 168, 170, 96, 110)} i={2} />
+      <path d={hatch(250, 168, 170, 96, 6, 45)} strokeWidth=".6" opacity=".22" />
+      {AI_LINKS.map(([a, b], k) => L(...AI_NODES[a], ...AI_NODES[b], 120 + k, { strokeWidth: 1.1, opacity: 0.8 }))}
+      {AI_NODES.map(([x, y], k) => (
+        <g key={k}>
+          {C(x, y, 7, 130 + k)}
+          <circle cx={x} cy={y} r="2.2" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+      <Note x={252} y={284}>analyse par un modèle d’IA</Note>
+
+      {/* 5. le résumé qui revient dans le chat */}
+      {A(244, 216, 200, 216, 140)}
+      <D d="M30 178c0-6 4-9 10-9h140c6 0 10 3 10 9v62c0 6-4 9-10 9H40c-6 0-10-3-10-9z" i={4} />
+      <D d="M46 170l-8-14l22 14" i={5} />
+      {L(44, 192, 150, 192, 150)}{L(44, 208, 122, 208, 151)}{L(44, 224, 98, 224, 152)}
+      {C(166, 228, 9, 153)}
+      <circle cx="163" cy="225" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="169" cy="225" r="1.2" fill="currentColor" stroke="none" />
+      <path d="M162 231q4 4 8 0" strokeWidth="1.2" />
+      <Note x={30} y={284}>un résumé, publié tout seul</Note>
+
+      {/* 6. retour dans le chat */}
+      <Dots d="M36 154C10 146 8 112 16 92" />
+      <path d="M16 92l-5 9M16 92l7 7" strokeWidth="1.3" />
     </Sketch>
   );
 }
