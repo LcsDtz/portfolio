@@ -47,6 +47,16 @@
 .plate__context .plate__h { margin-top: 0; }
 .plate__context p { font-size: 0.97rem; color: var(--chalk-2); max-width: 70ch; }
 
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Accès au dépôt public de l'agent */
+.plate__repo { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.4rem; }
+.plate__src { display: inline-block; padding: 0.55rem 1rem; border: 1px solid var(--pencil); color: var(--chalk); text-decoration: none; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.86rem; transition: background-color 0.2s, color 0.2s; }
+.plate__src:hover { background: var(--pencil); color: var(--bg); }
+.plate__repo-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.88rem; }
+.plate__repo-links a { color: var(--chalk-2); text-decoration: underline dotted var(--pencil); text-underline-offset: 0.25em; }
+.plate__repo-links a:hover { color: var(--chalk); }
+
 /* démo */
 .demo { margin-top: 2rem; padding-top: 1.6rem; border-top: 1.5px solid var(--chalk-2); }
 .demo__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; align-items: baseline; margin-bottom: 1.2rem; }
