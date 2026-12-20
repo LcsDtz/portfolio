@@ -9,3 +9,5 @@ dist
 Thumbs.db
 .claude/settings.local.json
 .claude/
+.vercel
+.env*
