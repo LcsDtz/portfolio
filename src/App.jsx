@@ -6,6 +6,7 @@ import Experience from './components/sections/Experience.jsx';
 import Hero from './components/sections/Hero.jsx';
 import Method from './components/sections/Method.jsx';
 import Projects from './components/sections/Projects.jsx';
+import Space from './components/sections/Space.jsx';
 import { Contact, Stack } from './components/sections/StackContact.jsx';
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
         <Hero />
         <About />
         <Agents />
+        <Space />
         <Method />
         <Experience />
         <Projects />

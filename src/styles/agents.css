@@ -49,6 +49,23 @@
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+/* ---------- hub : « Un seul espace » ---------- */
+.space__pitch { display: grid; gap: 1rem; max-width: 62ch; margin-bottom: 2.5rem; }
+.space__lead { font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; color: var(--chalk); }
+.space__real { font-size: 0.92rem; color: var(--chalk-2); padding-left: 0.9rem; border-left: 2px dotted var(--pencil); }
+.space__real strong { color: var(--chalk); }
+.space__h { font-size: 1rem; margin-bottom: 1rem; }
+.space__values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 2rem; }
+.space__values li { display: grid; gap: 0.25rem; padding-top: 0.7rem; border-top: 1px dashed var(--line); }
+.space__values strong { font: 600 0.92rem var(--f-display); }
+.space__values span { font-size: 0.92rem; color: var(--chalk-2); }
+.space__claim { margin: 2rem 0 0.5rem; font-size: clamp(1.15rem, 2vw, 1.45rem); transform: rotate(-0.8deg); transform-origin: left; }
+.space__bridge { max-width: 640px; margin: 0 auto -0.2rem; }
+.space__stage { min-height: 41rem; }
+.space__ph { padding: 4rem 1rem; text-align: center; border: 1px dashed var(--line); }
+@media (max-width: 900px) { .space__values { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .space__values { grid-template-columns: minmax(0, 1fr); } .space__stage { min-height: 24rem; } }
+
 /* Accès au dépôt public de l'agent */
 .plate__repo { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.4rem; }
 .plate__src { display: inline-block; padding: 0.55rem 1rem; border: 1px solid var(--pencil); color: var(--chalk); text-decoration: none; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.86rem; transition: background-color 0.2s, color 0.2s; }

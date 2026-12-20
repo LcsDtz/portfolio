@@ -13,6 +13,7 @@ export const site = {
 export const nav = [
   { id: 'a-propos', label: 'À propos' },
   { id: 'agents', label: 'Agents IA' },
+  { id: 'espace', label: 'Espace' },
   { id: 'methode', label: 'Méthode' },
   { id: 'parcours', label: 'Parcours' },
   { id: 'projets', label: 'Projets' },
