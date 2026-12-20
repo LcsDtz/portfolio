@@ -44,6 +44,12 @@ export function Contact() {
               <a href={site.github} rel="noopener noreferrer" target="_blank"><Icon name="github" size={16} /> {site.github.replace('https://', '')}</a>
             </li>
           )}
+          {site.repo && (
+            <li>
+              <span>Code de ce site</span>
+              <a href={site.repo} rel="noopener noreferrer" target="_blank"><Icon name="github" size={16} /> {site.repo.replace('https://', '')}</a>
+            </li>
+          )}
           {site.linkedin && (
             <li>
               <span>LinkedIn</span>

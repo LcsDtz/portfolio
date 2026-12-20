@@ -7,6 +7,7 @@ export const site = {
   cv: '/CV_Lucas_Dentz.pdf',
   // À compléter : renseigner l'URL pour afficher le lien dans la section Contact.
   github: '',
+  repo: 'https://github.com/LcsDtz/portfolio',
   linkedin: '',
 };
 
